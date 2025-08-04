@@ -1,0 +1,98 @@
+{% extends 'base.html'%}
+
+{% block title%}About Us{% endblock %}
+
+{%block content%}
+<div class="container mt-5">
+    <div class="row g-4 justify-content-center text-center">
+
+        <div class="col-12 col-lg-6 d-flex flex-column align-items-center align-items-lg-start">
+            <div class="about-landing text-center p-4">
+                <h2 class="mb-4 mb-lg-5 fw-bold fs-6 lh-base text-black">MORE POWER TO YOUR COOKING! THROUGH LEARNING</h2>
+                <p class="text-center mb-4 mb-lg-5 text-black">Discover A Better Way Of Cooking Amazing Dishes With Receipes
+                    Specially curated By The Most Celebrated Face In The Indian Cuisine.</p>
+                <a href="/courses" class="btn btn-danger mt-3 mb-lg-5">VIEW COURSES</a>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6 mb-4 mb-md-0 d-flex justify-content-center">
+            <img src="{{ url_for('static', filename='images/about.png') }}" alt="about" class="img-fluid rounded">
+        </div>
+
+    </div>
+</div>
+
+<div class="container mt-4 mt-lg-5">
+    <h2 class="text-center fw-bold fs-5 about-title text-black">ABOUT US</h2>
+    <p class="text-center about-content text-black">Welcome to Flavour theory, your go-to place for delicious receipes, culinary inspiration, and
+        a community of food
+        lovers!</p>
+    <p class="text-center about-content text-black">At Flavour theory, we believe that cooking is more that just preparing food-it's about
+        creativity, joy, and
+        bringing people together. Whether you're a seasoned chef or just starting your culinary journey, our mission is
+        to make cooking easy, fun, and accessible to everyone.</p>
+</div>
+
+<div class="container mt-4 mt-lg-5">
+    <h2 class="text-center fw-bold fs-5 pb-2 about-title text-black">OUR STORY</h2>
+    <div class="our-story p-4">
+        <div class="story-content">
+            <p class="text-light text-center about-content">Our journey began with a passion for food and the desire to share it with
+                others. Flavour theory, a
+                passionate home cook and food enthusiast, started the website to create a space where anyone, no matter
+                their skill level, could discover new recipes, learn helpful cooking tips, and explore a world of
+                flavors.
+            </p>
+            <p class="text-light text-center about-content">Over the years, our team has grown, but our core values remain the same:
+                to inspire home cooks everywhere to
+                embrace the magic of the kitchen and make every meal a special occasion.</p>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-4 mt-lg-5 ">
+    <h2 class="text-center fw-bold text-black fs-5 pb-2 about-title">WHAT WE OFFERS</h2>
+    <ul>
+        <li class="about-content"><span class="text-danger">Taste Receipes:</span> From quick weeknight dinners to indulgent desserts, our
+            species cover every
+            occasion and dietary preference. Each receipe to tested and designed to be easy to follow, so you can enjoy
+            the process as much as the result!</li>
+        <li class="about-content"><span class="text-danger">Helpful Cooking Tips:</span> Our step-by-step guides, cooking hacks, and
+            ingredient substitutions will help you master new techniques and cook with confidence.</li>
+        <li class="about-content"><span class="text-danger">Community of Food Lovers:</span> Join our vibrant community of home cooks, share
+            your own recipes, leave reviews, and inspire others. We believe cooking is even more enjoyble when shared!
+        </li>
+    </ul>
+    <div class="offer p-4">
+        <div class="offer-content">
+            <p class="text-light mb-0 about-content">LIMITED PERIOD OFFER:</p>
+            <P class="text-light fw-bold about-content">FREE GIFT WITH EVERY COURSE</P>
+            <p class="text-light about-content">GET ACCESS TO BONUS COURSE WITH PREMIUM RECEIPES AND COOK AMAZING DISHES WITH <Span
+                    class="fw-bold">US
+                    CRANBERRIES</Span>
+            </p>
+            <div class="text-center"><a href="#" class="btn btn-danger mt-3">LEARN MORE</a></div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-4 mt-lg-5">
+    <h2 class="text-center fw-bold fs-5 pb-2 about-title text-black">OUR VALUES</h2>
+    <div class="our-values p-4">
+        <ul class="values-content">
+            <li class="text-light about-content">Simplicity: We keep our receipes simple and approachable, so even beginners can enjoy
+                cooking.</li>
+            <li class="text-light about-content">Creativity: We encourage experimenting in the kitchen mixing ingredients and
+                discussing now.</li>
+        </ul>
+    </div>
+</div>
+
+<div class="container text-center mt-4 mt-lg-5">
+    <p class="fw-bold about-content text-black">Home makers to buy executives, budding chefs to food enterpreneurs, grandparents to moms, health
+        conscious people
+        or foodies - there's a course for all.</p>
+    <a href="/courses" class="btn btn-danger my-3">VIEW COURSES</a>
+</div>
+
+{% endblock %}

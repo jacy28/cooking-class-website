@@ -1,0 +1,19 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+
+# Database
+*.db
+instance/
+
+# VS Code settings
+.vscode/
+
+# OS files
+.DS_Store
+
+# Env vars
+.env

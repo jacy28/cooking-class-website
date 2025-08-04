@@ -1,0 +1,362 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding-top: 80px;
+    box-sizing: border-box;
+}
+
+.logo {
+    max-width: 100px;
+}
+
+.navbar {
+    background-color: pink;
+}
+
+footer {
+    background-color: #D57A66;
+}
+
+.nav-link {
+    color: rgb(77, 30, 30);
+    position: relative;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #A7C957;
+    transform: translateX(5px);
+}
+
+
+.custom-box {
+    background: white;
+    border-radius: 20px;
+    border-top: 1px solid #A7C957;
+    border-bottom: 1px solid #A7C957;
+    border-left: 25px solid #A7C957;
+    border-right: 25px solid #A7C957;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.custom-box p {
+    font-size: 12px;
+}
+
+.card,
+.course-card {
+    width: 100%;
+    max-width: 300px;
+    height: 500px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+}
+
+.card {
+    background-image: url("../images/featured_course.png");
+}
+
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.course-card {
+    background-image: url("../images/courses.png");
+}
+
+.coursecard-body {
+    max-width: 230px;
+    padding: 5px 0 0 60px;
+}
+
+.course-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+.btn {
+    border-radius: 30px;
+    width: 100%;
+    max-width: 200px;
+}
+
+.btn:hover {
+    background-color: rgb(248, 113, 113);
+}
+
+.about-landing {
+    background: linear-gradient(to bottom, #A7C957, #e0f5b0, #e5f3c4, #eef0e9, white);
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.our-story {
+    background-image: url("../images/story.png");
+    background-position: right;
+    background-size: cover;
+    border-radius: 20px;
+}
+
+.offer {
+    background-image: url("../images/offer.jpg");
+    background-position: bottom;
+    background-size: cover;
+    border-radius: 20px;
+}
+
+.our-values {
+    background-image: url("../images/value.png");
+    background-position: bottom;
+    background-size: cover;
+    border-radius: 20px;
+}
+
+.banner {
+    background-image: url("../images/Rectangle\ 12.png");
+    background-position: bottom;
+    background-size: cover;
+    border-radius: 20px;
+}
+
+.banner-text {
+    font-size: 14px;
+}
+
+.features {
+    border-radius: 20px;
+}
+
+.form-control {
+    border-radius: 20px !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2) !important;
+}
+
+.contact-img {
+    display: none;
+}
+
+
+@media (min-width:768px) {
+    body {
+        padding-top: 110px;
+    }
+
+    .logo {
+        max-width: 120px;
+    }
+
+    .custom-box,
+    .about-landing {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .custom-box h2,
+    .about-landing h2 {
+        font-size: 22px !important;
+        line-height: 1.5;
+
+    }
+
+    .custom-box p,
+    .about-landing p {
+        font-size: 14px !important;
+        line-height: 1.5;
+    }
+
+    .story-content,
+    .values-content {
+        width: 500px;
+        margin-left: 80px;
+    }
+
+    .offer-content {
+        width: 450px;
+    }
+    .contact-img{
+        display: block;
+        width: 100%;
+        height: 430px;
+        border-radius: 20px;
+    }
+    .form-container{
+        width: 70%;
+        padding: 40px !important;
+        border-radius: 20px !important;
+        margin: auto;
+    }
+    .form-title{
+        width: 80%;
+        margin: auto;
+        margin-bottom: 20px;
+    }
+
+}
+
+@media (min-width:992px) {
+    body {
+        padding-top: 140px;
+    }
+
+    .logo {
+        max-width: 140px;
+    }
+
+    .custom-box h2 {
+        font-size: 24px !important;
+    }
+
+    .about-landing p {
+        font-size: 18px !important;
+    }
+
+    .card {
+        font-size: 18px;
+    }
+
+    .nav-link,
+    .login_btn, .signup_btn {
+        font-size: 18px !important;
+    }
+
+    .about-title {
+        font-size: 28px !important;
+    }
+
+    .about-content {
+        font-size: 22px !important;
+    }
+
+    .story-content {
+        width: 700px;
+        padding: 0 0 0 70px;
+    }
+
+    .values-content {
+        height: 300px;
+        width: 600px;
+        padding: 60px 0 0 70px;
+    }
+
+    .offer-content {
+        width: 550px;
+        padding: 0 10px 0 30px;
+    }
+
+    .btn {
+        font-size: 18px;
+    }
+
+    .program-title {
+        font-size: 24px !important;
+    }
+
+    .banner-title {
+        font-size: 22px !important;
+    }
+
+    .banner-content {
+        font-size: 20px !important;
+    }
+
+    .fees {
+        font-size: 24px !important;
+    }
+
+    .availability {
+        font-size: 16px !important;
+    }
+
+    .feature-content {
+        font-size: 20px !important;
+    }
+    .form-title{
+        font-size: 24px !important;
+    }
+    .form-label{
+        font-size: 22px !important;
+    }
+    .form-title{
+        width: 70%;
+        font-size: 28px !important;
+        margin: auto;
+        margin-bottom: 20px;
+        padding: 15px !important;
+    }
+    .form-container .form-control{
+        padding: 15px !important;
+    }
+
+}
+
+@media (min-width:1200px) {
+    body {
+        padding-top: 160px;
+    }
+
+    .logo {
+        max-width: 160px;
+    }
+
+    .custom-box {
+        height: 350px;
+        max-width: 700px;
+    }
+
+    .about-landing {
+        height: 450px;
+        max-width: 700px;
+    }
+
+    .about-landing h2 {
+        font-size: 24px !important;
+    }
+
+    .custom-box h2,
+    .custom-box p {
+        padding-bottom: 20px;
+    }
+
+    .nav-link,
+    .login_btn, .signup_btn {
+        font-size: 20px !important;
+    }
+
+    .about-title {
+        font-size: 28px !important;
+    }
+
+    .about-content {
+        font-size: 22px !important;
+    }
+
+    .story-content {
+        margin: 0 0 0 15%;
+    }
+
+    .offer-content {
+        width: 600px;
+        margin: 0 10px 0 30px;
+    }
+
+    .values-content {
+        width: 650px;
+        margin: 10px 0 0 18%;
+    }
+
+    .btn {
+        font-size: 22px;
+    }
+
+}

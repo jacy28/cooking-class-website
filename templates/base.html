@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Flavour Theory{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light py-3 px-4 fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="img-fluid logo">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center gap-lg-3">
+  {% if show_full_navbar %}
+    <!-- FULL NAVBAR LINKS -->
+    <li class="nav-item"><a class="nav-link fs-6" href="/">HOME</a></li>
+    <li class="nav-item"><a class="nav-link fs-6" href="/about">ABOUT</a></li>
+    <li class="nav-item dropdown">
+      <a class="nav-link fs-6 dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">PROGRAMS</a>
+      <ul class="dropdown-menu w-100">
+        <li><a class="dropdown-item text-wrap" href="/program/bakery">Bakery Business Accelerator</a></li>
+        <li><a class="dropdown-item text-wrap" href="/program/cloud">Cloud Kitchen Accelerator</a></li>
+      </ul>
+    </li>
+    <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle fs-6" href="/courses" role="button">COURSES</a>
+    </li>
+    <li class="nav-item"><a class="nav-link fs-6" href="/contact">CONTACT</a></li>
+
+    {% if current_user.is_authenticated %}
+      <li class="nav-item">
+        <a class="btn btn-danger login_btn fs-6" href="{{ url_for('logout') }}">LOGOUT</a>
+      </li>
+    {% else %}
+      <li class="nav-item">
+        <a class="btn btn-danger login_btn fs-6" href="{{ url_for('login') }}">LOGIN</a>
+      </li>
+    {% endif %}
+
+  {% else %}
+    <!-- MINIMAL NAVBAR LINKS -->
+    <li class="nav-item"><a class="nav-link fs-6" href="/"><i class="bi bi-house-door"></i> HOME</a></li>
+    {% if current_user.is_authenticated %}
+      <li class="nav-item">
+        <a class="btn btn-danger login_btn fs-6" href="{{ url_for('logout') }}">LOGOUT</a>
+      </li>
+    {% else %}
+      <li class="nav-item">
+        <a class="btn login_btn fs-6" href="{{ url_for('login') }}"><i class="bi bi-fingerprint"></i> LOGIN</a>
+      </li>
+      <li class="nav-item">
+        <a class="btn fs-6 signup_btn" href="{{ url_for('register') }}"><i class="bi bi-person-add"></i> SIGN UP</a>
+      </li>
+    {% endif %}
+  {% endif %}
+</ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- Content -->
+<div class="container my-4">
+  {% block content %}{% endblock %}
+</div>
+
+<!-- Footer -->
+<footer class="text-light pt-4 px-4">
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- Logo Column -->
+      <div class="col-md-3 mb-4 mt-4">
+        <a href="/"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="img-fluid logo"></a>
+      </div>
+
+      <!-- Home Column -->
+      <div class="col-12 col-lg-2 mb-4">
+        <ul class="list-unstyled">
+          <li class="mb-3"><a href="/" class="text-decoration-none text-light">HOME</a></li>
+          <li class="mb-2"><a href="/about" class="text-decoration-none text-light">ABOUT US</a></li>
+          <li class="mb-2"><a href="#" class="text-decoration-none text-light">PROGRAMS</a></li>
+          <li class="mb-2"><a href="/courses" class="text-decoration-none text-light">COURSES</a></li>
+        </ul>
+      </div>
+
+      <!-- Courses Column -->
+      <div class="col-12 col-lg-4 mb-4">
+        <ul class="list-unstyled">
+          <li class="mb-3">COURSES</li>
+          <li class="mb-2">THE GOOD GET PROGRAM</li>
+          <li class="mb-2">FOOD LOOK GOOD</li>
+          <li class="mb-2">START YOUR BUSINESS FROM HOME-NON VEG & VEG</li>
+          <li class="mb-2">START YOUR FOOD BUSINESS FROM HOME-VEG ONLY</li>
+          <li class="mb-2">IMMUNITY BOOSTER RECIPES</li>
+          <li class="mb-2">INDIA'S FAVOURITES: RESTAURANTS AND HOME STYLE DISHES</li>
+          <li class="mb-2">VEGETARIAN'S DELIGHT</li>
+          <li class="mb-2">GARNISHING & PLATING</li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div class="col-12 col-lg-3 mb-4">
+        <ul class="list-unstyled">
+          <li class="mb-3">CONTACT</li>
+          <li class="mb-2 d-flex gap-3"><i class="bi bi-geo-alt fs-5"></i> FLOVERTHEORY ACADEMY 1234, OLIVE STREET, CHENNAI</li>
+          <li class="mb-2 d-flex gap-3"><i class="bi bi-envelope fs-5"></i> Info@Flavertheoryacademy.in</li>
+          <li class="mb-5 d-flex gap-3"><i class="bi bi-telephone fs-5"></i> 044-987 6785 5677</li>
+          <li class="mb-2"> FOLLOW US</li>
+          <li class="mb-2 d-flex gap-4"><i class="bi bi-instagram fs-4"></i><i class="bi bi-google fs-4"></i></i><i class="bi bi-facebook fs-4"></i><i class="bi bi-youtube fs-4"></i></li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

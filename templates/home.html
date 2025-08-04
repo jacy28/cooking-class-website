@@ -1,0 +1,111 @@
+{% extends 'base.html'%}
+
+{% block title %}Flavour Theory{% endblock %}
+
+
+{% block content %}
+<div class="container my-5">
+  <div class="row g-4 justify-content-center text-center">
+
+    <div class="col-12 col-lg-6 mb-2 mb-md-0 d-flex justify-content-center">
+      <img src="{{ url_for('static', filename='images/home.png') }}" alt="home" class="img-fluid rounded">
+    </div>
+
+    <div class="col-12 col-lg-6 d-flex flex-column align-items-center align-items-lg-start">
+      <div class="custom-box text-center p-4">
+        <h2 class="mb-3 fw-bold fs-6">TAKE YOUR COOKING SKILLS TO THE NEXT LEVEL WITH MASTER CHEFS</h2>
+        <p class="text-center text-md-start">CULINARY TIPS AND TRICKS STRAIGHT FROM THE EXPERT, ON HOW TO COOK
+          SCRUMPTIOUS,
+          INSTAGRAM READY, LIP SMACKING DISHES THAT ARE CLEAN, HEALTHY AND ENERGIZING.</p>
+        <a href="/courses" class="btn btn-danger mt-3">VIEW COURSES</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="container my-5">
+  <h2 class="text-center py-3 fw-bold">FEATURED COURSES</h2>
+  <div class="row text-center justify-content-center">
+    {% for course in courses %}
+    <div class="col-12 col-md-6 col-lg-4 mb-4 d-flex justify-content-center">
+      <div class="card">
+        <div class="card-body mt-5">
+          <div class="card-title text-light fw-bold mb-4">{{ course.title }}</div>
+          <div class="card-text text-light text-justify mb-4">{{ course.desc }}</div>
+          <div class="card-text text-light">{{ course.discount }}</div>
+          <div class="price text-light"><del>{{course.old_price}}</del> {{course.new_price}}</div>
+          <div class="text-center">
+            <a href="#" class="btn btn-danger mt-3">LEARN MORE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="container my-5">
+  <h2 class="text-center mb-4 fw-bold">ALL COURSES</h2>
+  <div class="row text-center justify-content-center">
+    {% for course in all_courses %}
+    <div class="col-12 col-md-6 col-lg-4 mb-4 d-flex justify-content-center">
+      <div class="course-card">
+        <div class="coursecard-body mt-5 d-flex flex-column justify-content-center align-items-center text-center">
+          <div class="coursecard-title text-light fw-bold m-1">{{ course.title }}</div>
+          <div class="coursecard-desc text-black py-3">{{ course.desc }}</div>
+          <div class="coursecard-text text-dark fw-bold">{{ course.discount }}</div>
+          <div class="coursecardprice text-dark fw-bold"><del>{{course.old_price}}</del> {{course.new_price}}</div>
+          <div class="coursecard-btn text-center mt-5">
+            <a href="#" class="btn btn-danger">LEARN MORE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="container">
+  <div class="offer p-4">
+    <div class="offer-content">
+      <p class="text-light mb-0 about-content">LIMITED PERIOD OFFER:</p>
+      <P class="text-light fw-bold about-content">FREE GIFT WITH EVERY COURSE</P>
+      <p class="text-light about-content">GET ACCESS TO BONUS COURSE WITH PREMIUM RECEIPES AND COOK AMAZING DISHES WITH
+        <Span class="fw-bold">US
+          CRANBERRIES</Span>
+      </p>
+      <div class="text-center"><a href="#" class="btn btn-danger mt-3">LEARN MORE</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="container my-5">
+  <h2 class="text-center mb-4 fw-bold text-black">FAQ'S</h2>
+  <div class="accordion" id="faqAccordion">
+    {% for faq in faqs %}
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="heading{{ loop.index }}">
+        <button class="accordion-button collapsed shadow-none about-content" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ loop.index }}">
+          {{ faq.question }}
+        </button>
+      </h2>
+      <div id="collapse{{ loop.index }}" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+        <div class="accordion-body about-content">
+          {{ faq.answer }}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+<div class="container text-center mt-4 mt-lg-5">
+    <p class="fw-bold about-content">Home makers to buy executives, budding chefs to food enterpreneurs, grandparents to moms, health
+        conscious people
+        or foodies - there's a course for all.</p>
+    <a href="/courses" class="btn btn-danger my-3">VIEW COURSES</a>
+</div>
+
+{% endblock %}

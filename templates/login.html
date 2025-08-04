@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+<div class="p-3 rounded form-container" style="background-color: rgba(250, 207, 214, 0.5);">
+      <h2 class="text-center form-title p-2 fw-bold mb-lg-5 fs-4" style="background-color: #A7C957; border-radius: 20px;">LOGIN</h2>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+  
+      <form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3 mb-lg-5">
+      {{ form.email.label(class="form-label") }}
+      {{ form.email(class="form-control border-danger") }}
+      {% for error in form.email.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="mb-3 mb-lg-5">
+      {{ form.password.label(class="form-label") }}
+      {{ form.password(class="form-control border-danger") }}
+      {% for error in form.password.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center my-2 my-md-4 my-lg-5">{{ form.submit(class="btn btn-danger") }}</div>
+    <div class="my-3 text-center"><a href="/register" class="fs-6 text-black">SIGN UP</a> | <a href="/forgot" class="fs-6 text-black">FORGOT PASSWORD</a></div>
+  </form>
+</div>
+</div>
+{% endblock %}

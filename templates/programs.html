@@ -1,0 +1,59 @@
+{%extends 'base.html'%}
+
+{%block title%} {{data.title}} {%endblock%}
+
+{%block content%}
+
+<div class="container mt-5 mt-lg-4">
+    <h4 class="fw-bold program-title text-black fs-6 text-center mb-2">{{data.title | upper}} ACCELERATOR PROGRAM</h4>
+    <h5 class="text-black program-title fw-bold fs-6 text-center mb-3 mb-lg-4">Program Limited to 50 people Only!</h5>
+    <div class="banner p-3">
+        <h5 class="fw-bold fs-6 banner-title text-center text-light mb-4 py-3 lh-base">Launch & Grow Your {{data.title}}
+            in the next 60
+            days with the Bakery Accelerator Program
+        </h5>
+        <div class="row mb-2 g-0">
+            <div class="col-12 col-md-6 text-light px-2 banner-content">
+                <p class="mb-4">Even if You Don't have Any Prior In Baking!</p>
+                <p class="ps-lg-5"><i class="bi bi-calendar4-event"></i> Batch II Start Date - 31st July 2025</p>
+                <p class="ps-lg-5"><i class="bi bi-camera-reels"></i> 10+ Hrs Of Pre-Recorded Vudeo Content</p>
+                <p class="text-white ps-lg-5"><i class="bi bi-house-door"></i> 100+ Baking Receipes</p>
+                <p class="text-white ps-lg-5"><i class="bi bi-broadcast"></i> Exclusive Masterclasses</p>
+                <p class="fw-bold fees">Program fees: {{data.fees}}/-</p>
+                <div class="enroll-btn my-2 text-center my-lg-3"><a href="#" class="btn btn-danger">ENROLL NOW</a></div>
+                <p style="font-size: 12px;" class="border border-danger availability text-danger bg-light p-1">We're
+                    looking for
+                    Action takers. Program open for 50 participants only</p>
+            </div>
+            <div class="col-12 col-md-6">
+                <img src="{{ url_for('static', filename='images/' ~ data.bannerimg) }}" alt="bakery_img"
+                    class="img-fluid">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-4 mt-lg-5">
+    <div class="py-4 text-light px-2 px-md-4 text-start features" style="background-color: #A7C957;">
+        <div class="row g-3">
+            {% for feature in data.features %}
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="d-flex flex-column align-items-center justify-content-center feature-content">
+                    <i class="{{ feature.icon }} fs-3"></i> <span>{{ feature.text }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+</div>
+
+<div class="container text-center mt-4 mt-lg-5">
+    <p class="fw-bold about-content">Home makers to buy executives, budding chefs to food enterpreneurs, grandparents to
+        moms, health
+        conscious people
+        or foodies - there's a course for all.</p>
+    <a href="/courses" class="btn btn-danger my-3">VIEW COURSES</a>
+</div>
+
+{%endblock%}

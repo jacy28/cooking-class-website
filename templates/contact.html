@@ -1,0 +1,68 @@
+{% extends 'base.html'%}
+
+{%block title%}Contact{%endblock%}
+
+{% block content%}
+
+<div class="container mt-5">
+    <h2 class="fw-bold text-black fs-5 form-title text-center mb-3 mb-md-5"><i class="bi bi-person-square"></i> ACADEMY SUPPORT</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <div class="row g-3 g-lg-5">
+        <div class="col-12 col-md-6">
+            <h2 class="text-black fw-bold fs-6 form-title mb-3">SUBMIT A TICKET</h2>
+            <form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+      {{ form.email.label(class="form-label") }}
+      {{ form.email(class="form-control") }}
+      {% for error in form.email.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="mb-3">
+      {{ form.subject.label(class="form-label") }}
+      {{ form.subject(class="form-control") }}
+      {% for error in form.subject.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="mb-3">
+      {{ form.message.label(class="form-label") }}
+      {{ form.message(class="form-control", rows=4) }}
+      {% for error in form.message.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    {{ form.submit(class="btn btn-danger") }}
+  </form>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <img src="{{url_for('static', filename='images/contact.png')}}" alt="sample" class="img-fluid contact-img">
+        </div>
+    </div>
+
+
+</div>
+
+<div class="container text-center mt-4 mt-lg-5">
+    <p class="fw-bold about-content">Home makers to buy executives, budding chefs to food enterpreneurs, grandparents to
+        moms, health
+        conscious people
+        or foodies - there's a course for all.</p>
+    <a href="/courses" class="btn btn-danger my-3">VIEW COURSES</a>
+</div>
+
+{% endblock %}
